@@ -1,6 +1,7 @@
 import { Link } from 'wouter'
 import { Lock, KeyRound, Fingerprint, DoorOpen, Wrench, ShieldCheck, ArrowRight } from 'lucide-react'
 import ScrollReveal from './ScrollReveal'
+import { img } from '../utils'
 
 const categories = [
   {
@@ -8,7 +9,7 @@ const categories = [
     title: 'Entry Locks',
     description: 'Complete entry lock sets in a range of finishes — from classic to contemporary.',
     href: '/products/entry-locks',
-    image: '/images/entry-locks.jpg',
+    image: img('images/entry-locks.jpg'),
     featured: true,
   },
   {
@@ -16,7 +17,7 @@ const categories = [
     title: 'Levers',
     description: 'Ergonomic lever handles for interior and exterior doors, ADA-compliant options.',
     href: '/products/levers',
-    image: '/images/levers.jpg',
+    image: img('images/levers.jpg'),
     featured: false,
   },
   {
@@ -24,7 +25,7 @@ const categories = [
     title: 'Deadbolts',
     description: 'Heavy-duty deadbolts for maximum security. Single and double cylinder.',
     href: '/products/deadbolts',
-    image: '/images/deadbolts.jpg',
+    image: img('images/deadbolts.jpg'),
     featured: false,
   },
   {
@@ -32,7 +33,7 @@ const categories = [
     title: 'Electronic Locks',
     description: 'Smart locks with keyless entry, keypad, and biometric options.',
     href: '/products/electronic-locks',
-    image: '/images/electronic-locks.jpg',
+    image: img('images/electronic-locks.jpg'),
     featured: true,
   },
   {
@@ -40,7 +41,7 @@ const categories = [
     title: 'Hinges',
     description: 'Ball bearing, concealed, and specialty hinges for every door type.',
     href: '/products/hinges',
-    image: '/images/hinges.jpg',
+    image: img('images/hinges.jpg'),
     featured: false,
   },
   {
@@ -48,7 +49,7 @@ const categories = [
     title: 'Door Stoppers & Plates',
     description: 'Door stoppers and European style decorative backplates.',
     href: '/products/door-stoppers',
-    image: '/images/door-stoppers.jpg',
+    image: img('images/door-stoppers.jpg'),
     featured: false,
   },
 ]

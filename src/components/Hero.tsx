@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, Phone, MapPin, Clock } from 'lucide-react'
 import { Link } from 'wouter'
+import { img } from '../utils'
 
 export default function Hero() {
   return (
@@ -99,7 +100,7 @@ export default function Hero() {
               {/* Image */}
               <div className="w-full h-full overflow-hidden relative">
                 <img
-                  src="/images/hero-brass-handle.jpg"
+                  src={img('images/hero-brass-handle.jpg')}
                   alt="Premium brass door handle — Tooka Door Hardware"
                   className="w-full h-full object-cover"
                   fetchPriority="high"

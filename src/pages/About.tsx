@@ -2,6 +2,7 @@ import { Award, Users, Building2, Clock, ArrowRight } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
 import AnimatedCounter from '../components/AnimatedCounter'
 import { Link } from 'wouter'
+import { img } from '../utils'
 
 const stats = [
   { icon: Clock, target: 15, suffix: '+', label: 'Years Experience' },
@@ -40,7 +41,7 @@ export default function About() {
             <div className="absolute -top-3 -left-3 w-12 h-12 border-t-2 border-l-2 border-accent z-10" />
             <div className="absolute -bottom-3 -right-3 w-12 h-12 border-b-2 border-r-2 border-accent z-10" />
             <img
-              src="/images/about-store.jpg"
+              src={img('images/about-store.jpg')}
               alt="Tooka Door Hardware showroom — premium door hardware display"
               className="w-full h-64 md:h-80 object-cover"
             />

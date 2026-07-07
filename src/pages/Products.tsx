@@ -1,55 +1,56 @@
 import { useParams, Link } from 'wouter'
 import { ArrowRight, Lock, KeyRound, Fingerprint, DoorOpen, Wrench, ShieldCheck } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
+import { img } from '../utils'
 
 const categoryData: Record<string, { title: string; description: string; icon: typeof Lock; image: string; products: string[] }> = {
   'entry-locks': {
     title: 'Entry Locks',
     description: 'Complete entry lock sets combining a deadbolt and handleset for maximum security and style at your front door.',
     icon: Lock,
-    image: '/images/entry-locks.jpg',
+    image: img('images/entry-locks.jpg'),
     products: ['Adelaide', 'Almeria', 'Castiie', 'Cody', 'Grandola', 'Greeley Tubular', 'Marbella', 'Orion Tubular', 'Oviedo', 'Saragoza', 'Tarragona', 'Wilmington Tubular'],
   },
   levers: {
     title: 'Levers',
     description: 'Ergonomic lever handles for interior and exterior doors. ADA-compliant options available.',
     icon: DoorOpen,
-    image: '/images/levers.jpg',
+    image: img('images/levers.jpg'),
     products: ['Interior Levers', 'Exterior Levers', 'Privacy Levers', 'Passage Levers', 'Dummy Levers'],
   },
   deadbolts: {
     title: 'Deadbolts',
     description: 'Heavy-duty deadbolts for maximum security. Single and double cylinder options.',
     icon: ShieldCheck,
-    image: '/images/deadbolts.jpg',
+    image: img('images/deadbolts.jpg'),
     products: ['Single Cylinder Deadbolts', 'Double Cylinder Deadbolts', 'Keyed Deadbolts', 'Smart Deadbolts'],
   },
   'electronic-locks': {
     title: 'Electronic Locks',
     description: 'Smart locks with keyless entry, keypad codes, and biometric fingerprint access.',
     icon: Fingerprint,
-    image: '/images/electronic-locks.jpg',
+    image: img('images/electronic-locks.jpg'),
     products: ['Keypad Locks', 'Fingerprint Locks', 'Bluetooth Smart Locks', 'WiFi-Connected Locks'],
   },
   hinges: {
     title: 'Hinges',
     description: 'Ball bearing, concealed, and specialty hinges for every door type and weight.',
     icon: Wrench,
-    image: '/images/hinges.jpg',
+    image: img('images/hinges.jpg'),
     products: ['4" x 4" Ball Bearing', '3.5" x 3.5" Standard', 'Concealed Hinges', 'Spring Hinges', 'Pivot Hinges'],
   },
   'door-stoppers': {
     title: 'Door Stoppers',
     description: 'Wall-mounted and floor-mounted door stoppers to protect your walls and doors.',
     icon: KeyRound,
-    image: '/images/door-stoppers.jpg',
+    image: img('images/door-stoppers.jpg'),
     products: ['Wall-Mounted Stoppers', 'Floor-Mounted Stoppers', 'Magnetic Stoppers', 'Spring-Loaded Stoppers'],
   },
   'european-plates': {
     title: 'European Style Plates',
     description: 'Decorative backplates and rosettes to give your doors a refined, European-inspired look.',
     icon: KeyRound,
-    image: '/images/european-plates.jpg',
+    image: img('images/european-plates.jpg'),
     products: ['Round Rosettes', 'Square Plates', 'Decorative Backplates', 'Extended Plates'],
   },
 }
