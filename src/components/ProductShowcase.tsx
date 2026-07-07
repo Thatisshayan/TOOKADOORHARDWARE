@@ -8,6 +8,7 @@ const categories = [
     title: 'Entry Locks',
     description: 'Complete entry lock sets in a range of finishes — from classic to contemporary.',
     href: '/products/entry-locks',
+    image: '/images/entry-locks.jpg',
     featured: true,
   },
   {
@@ -15,6 +16,7 @@ const categories = [
     title: 'Levers',
     description: 'Ergonomic lever handles for interior and exterior doors, ADA-compliant options.',
     href: '/products/levers',
+    image: '/images/levers.jpg',
     featured: false,
   },
   {
@@ -22,6 +24,7 @@ const categories = [
     title: 'Deadbolts',
     description: 'Heavy-duty deadbolts for maximum security. Single and double cylinder.',
     href: '/products/deadbolts',
+    image: '/images/deadbolts.jpg',
     featured: false,
   },
   {
@@ -29,6 +32,7 @@ const categories = [
     title: 'Electronic Locks',
     description: 'Smart locks with keyless entry, keypad, and biometric options.',
     href: '/products/electronic-locks',
+    image: '/images/electronic-locks.jpg',
     featured: true,
   },
   {
@@ -36,6 +40,7 @@ const categories = [
     title: 'Hinges',
     description: 'Ball bearing, concealed, and specialty hinges for every door type.',
     href: '/products/hinges',
+    image: '/images/hinges.jpg',
     featured: false,
   },
   {
@@ -43,6 +48,7 @@ const categories = [
     title: 'Door Stoppers & Plates',
     description: 'Door stoppers and European style decorative backplates.',
     href: '/products/door-stoppers',
+    image: '/images/door-stoppers.jpg',
     featured: false,
   },
 ]
@@ -75,12 +81,21 @@ export default function ProductShowcase() {
             return (
               <ScrollReveal key={cat.href} delay={i * 0.08}>
                 <Link href={cat.href} className="block group">
-                  <div className={`bracket-card h-full transition-all duration-200 group-hover:-translate-y-0.5 ${
+                  <div className={`bracket-card h-full transition-all duration-200 group-hover:-translate-y-0.5 overflow-hidden ${
                     cat.featured ? 'border-l-2 border-l-accent' : ''
                   }`}>
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 bg-accent/10 flex items-center justify-center shrink-0">
-                        <Icon className="w-5 h-5 text-accent" />
+                    <div className="aspect-[16/9] overflow-hidden mb-4 -mx-6 -mt-6 relative">
+                      <img
+                        src={cat.image}
+                        alt={`${cat.title} — Tooka Door Hardware`}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent" />
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 bg-accent/10 flex items-center justify-center shrink-0">
+                        <Icon className="w-4 h-4 text-accent" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <h3 className="font-display font-bold text-lg mb-1 flex items-center gap-2">

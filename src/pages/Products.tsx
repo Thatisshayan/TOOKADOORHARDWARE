@@ -2,47 +2,54 @@ import { useParams, Link } from 'wouter'
 import { ArrowRight, Lock, KeyRound, Fingerprint, DoorOpen, Wrench, ShieldCheck } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
 
-const categoryData: Record<string, { title: string; description: string; icon: typeof Lock; products: string[] }> = {
+const categoryData: Record<string, { title: string; description: string; icon: typeof Lock; image: string; products: string[] }> = {
   'entry-locks': {
     title: 'Entry Locks',
     description: 'Complete entry lock sets combining a deadbolt and handleset for maximum security and style at your front door.',
     icon: Lock,
+    image: '/images/entry-locks.jpg',
     products: ['Adelaide', 'Almeria', 'Castiie', 'Cody', 'Grandola', 'Greeley Tubular', 'Marbella', 'Orion Tubular', 'Oviedo', 'Saragoza', 'Tarragona', 'Wilmington Tubular'],
   },
   levers: {
     title: 'Levers',
     description: 'Ergonomic lever handles for interior and exterior doors. ADA-compliant options available.',
     icon: DoorOpen,
+    image: '/images/levers.jpg',
     products: ['Interior Levers', 'Exterior Levers', 'Privacy Levers', 'Passage Levers', 'Dummy Levers'],
   },
   deadbolts: {
     title: 'Deadbolts',
     description: 'Heavy-duty deadbolts for maximum security. Single and double cylinder options.',
     icon: ShieldCheck,
+    image: '/images/deadbolts.jpg',
     products: ['Single Cylinder Deadbolts', 'Double Cylinder Deadbolts', 'Keyed Deadbolts', 'Smart Deadbolts'],
   },
   'electronic-locks': {
     title: 'Electronic Locks',
     description: 'Smart locks with keyless entry, keypad codes, and biometric fingerprint access.',
     icon: Fingerprint,
+    image: '/images/electronic-locks.jpg',
     products: ['Keypad Locks', 'Fingerprint Locks', 'Bluetooth Smart Locks', 'WiFi-Connected Locks'],
   },
   hinges: {
     title: 'Hinges',
     description: 'Ball bearing, concealed, and specialty hinges for every door type and weight.',
     icon: Wrench,
+    image: '/images/hinges.jpg',
     products: ['4" x 4" Ball Bearing', '3.5" x 3.5" Standard', 'Concealed Hinges', 'Spring Hinges', 'Pivot Hinges'],
   },
   'door-stoppers': {
     title: 'Door Stoppers',
     description: 'Wall-mounted and floor-mounted door stoppers to protect your walls and doors.',
     icon: KeyRound,
+    image: '/images/door-stoppers.jpg',
     products: ['Wall-Mounted Stoppers', 'Floor-Mounted Stoppers', 'Magnetic Stoppers', 'Spring-Loaded Stoppers'],
   },
   'european-plates': {
     title: 'European Style Plates',
     description: 'Decorative backplates and rosettes to give your doors a refined, European-inspired look.',
     icon: KeyRound,
+    image: '/images/european-plates.jpg',
     products: ['Round Rosettes', 'Square Plates', 'Decorative Backplates', 'Extended Plates'],
   },
 }
@@ -112,11 +119,14 @@ export default function Products() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {activeCategory.products.map((product, i) => (
               <ScrollReveal key={product} delay={i * 0.05}>
-                <div className="bracket-card group cursor-pointer">
-                  <div className="aspect-[4/3] bg-bg mb-4 flex items-center justify-center overflow-hidden">
-                    <div className="w-full h-full bg-gradient-to-br from-surface to-bg flex items-center justify-center">
-                      <activeCategory.icon className="w-12 h-12 text-accent/20" />
-                    </div>
+                <div className="bracket-card group cursor-pointer overflow-hidden">
+                  <div className="aspect-[4/3] overflow-hidden mb-4 -mx-6 -mt-6">
+                    <img
+                      src={activeCategory.image}
+                      alt={`${product} — ${activeCategory.title} at Tooka Door Hardware`}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
                   </div>
                   <h3 className="font-display font-bold">{product}</h3>
                   <p className="text-xs text-muted mt-1">Contact for pricing</p>
@@ -132,10 +142,19 @@ export default function Products() {
               return (
                 <ScrollReveal key={cat.slug} delay={i * 0.08}>
                   <Link href={`/products/${cat.slug}`} className="block group">
-                    <div className="bracket-card h-full transition-all duration-200 group-hover:-translate-y-0.5">
-                      <div className="flex items-start gap-4 mb-4">
-                        <div className="w-10 h-10 bg-accent/10 flex items-center justify-center shrink-0">
-                          <Icon className="w-5 h-5 text-accent" />
+                    <div className="bracket-card h-full transition-all duration-200 group-hover:-translate-y-0.5 overflow-hidden">
+                      <div className="aspect-[16/9] overflow-hidden mb-4 -mx-6 -mt-6 relative">
+                        <img
+                          src={cat.image}
+                          alt={`${cat.title} — Tooka Door Hardware`}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent" />
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <div className="w-8 h-8 bg-accent/10 flex items-center justify-center shrink-0">
+                          <Icon className="w-4 h-4 text-accent" />
                         </div>
                         <div>
                           <h3 className="font-display font-bold text-lg flex items-center gap-2">
@@ -144,7 +163,7 @@ export default function Products() {
                           </h3>
                         </div>
                       </div>
-                      <p className="text-sm text-muted leading-relaxed mb-4">
+                      <p className="text-sm text-muted leading-relaxed mt-3 mb-4">
                         {cat.description}
                       </p>
                       <div className="flex flex-wrap gap-2">

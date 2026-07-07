@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Phone, Truck } from 'lucide-react'
+import { ArrowRight, Phone, MapPin, Clock } from 'lucide-react'
 import { Link } from 'wouter'
 
 export default function Hero() {
@@ -55,7 +55,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-              className="flex flex-col sm:flex-row gap-4"
+              className="flex flex-col sm:flex-row gap-4 mb-10"
             >
               <Link href="/contact" className="btn-primary">
                 Book a Free Site Visit
@@ -66,32 +66,45 @@ export default function Hero() {
                 Call (416) 792-1321
               </a>
             </motion.div>
+
+            {/* Trust strip */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+              className="flex flex-wrap gap-6 text-xs text-muted"
+            >
+              <div className="flex items-center gap-2">
+                <MapPin className="w-3.5 h-3.5 text-accent" />
+                126 Willowdale Ave, North York
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="w-3.5 h-3.5 text-accent" />
+                Mon–Fri 9:30am–4:30pm
+              </div>
+            </motion.div>
           </div>
 
-          {/* Visual element */}
+          {/* Visual element — hero image with bracket frame */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="relative hidden lg:block"
           >
-            <div className="relative aspect-square max-w-md ml-auto">
+            <div className="relative aspect-[4/3] max-w-lg ml-auto">
               {/* Decorative bracket frame */}
-              <div className="absolute -top-4 -left-4 w-16 h-16 border-t-2 border-l-2 border-accent" />
-              <div className="absolute -bottom-4 -right-4 w-16 h-16 border-b-2 border-r-2 border-accent" />
-              {/* Content area */}
-              <div className="w-full h-full bg-surface flex items-center justify-center relative overflow-hidden">
-                <div className="text-center p-8">
-                  <Truck className="w-16 h-16 text-accent mx-auto mb-6" />
-                  <p className="font-display font-bold text-2xl mb-2">We Come To You</p>
-                  <p className="text-muted text-sm">
-                    Free job site visitation for builders across the Greater Toronto Area
-                  </p>
-                </div>
-                {/* Decorative grid lines */}
-                <div className="absolute inset-0 opacity-5" style={{
-                  backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 10px, oklch(0.75 0.15 85) 10px, oklch(0.75 0.15 85) 11px)`,
-                }} />
+              <div className="absolute -top-4 -left-4 w-20 h-20 border-t-2 border-l-2 border-accent" />
+              <div className="absolute -bottom-4 -right-4 w-20 h-20 border-b-2 border-r-2 border-accent" />
+              {/* Image */}
+              <div className="w-full h-full overflow-hidden relative">
+                <img
+                  src="/images/hero-brass-handle.jpg"
+                  alt="Premium brass door handle — Tooka Door Hardware"
+                  className="w-full h-full object-cover"
+                  fetchPriority="high"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-bg/60 via-transparent to-transparent" />
               </div>
             </div>
           </motion.div>

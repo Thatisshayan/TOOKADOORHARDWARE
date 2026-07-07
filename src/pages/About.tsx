@@ -34,6 +34,20 @@ export default function About() {
           </div>
         </ScrollReveal>
 
+        {/* Hero image */}
+        <ScrollReveal>
+          <div className="relative mb-16 overflow-hidden">
+            <div className="absolute -top-3 -left-3 w-12 h-12 border-t-2 border-l-2 border-accent z-10" />
+            <div className="absolute -bottom-3 -right-3 w-12 h-12 border-b-2 border-r-2 border-accent z-10" />
+            <img
+              src="/images/about-store.jpg"
+              alt="Tooka Door Hardware showroom — premium door hardware display"
+              className="w-full h-64 md:h-80 object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent" />
+          </div>
+        </ScrollReveal>
+
         {/* Story */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-24">
           <ScrollReveal>
